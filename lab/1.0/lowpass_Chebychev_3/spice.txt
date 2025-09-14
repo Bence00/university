@@ -1,0 +1,24 @@
+.title Name of Spice
+.include macro_models/MCP6231.txt
+.include macro_models/MCP6241.txt
+.options GMIN=1e-12
+
+*Stage 1
+
+R11 in1 10 16.2kOhm
+C11 10 0 33.0nF
+X11 10 out1 Vdd1 0 out1 MCP6231
+V+stage1 Vdd1 0 3.3V 
+
+*Stage 2
+
+R21 out1 20 41.2kOhm
+C21 20 out 18.0nF
+R22 20 22 102.0kOhm
+C23 22 0 0.39nF
+X21 22 out Vdd2 0 out MCP6241
+V+stage2 Vdd2 0 3.3V 
+
+.options TEMP = 25C
+.options TNOM = 25C
+.end
